@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Night Market Detective - Spot the Difference</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game-container">
+    <header>
+      <div class="logo-area">
+        <h1>NIGHT MARKET DETECTIVE</h1>
+        <p id="level-name">Select a Level</p>
+      </div>
+      <div class="stats-area">
+        <div class="stat-box">
+          <span class="stat-label">Found</span>
+          <span class="stat-value" id="found-count">0 / 8</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Time</span>
+          <span class="stat-value" id="timer">0s</span>
+        </div>
+      </div>
+      <div class="controls-area">
+        <button class="btn btn-accent" id="hint-btn">Hint</button>
+        <button class="btn" id="restart-btn">Restart</button>
+      </div>
+    </header>
+
+    <main id="game-main">
+      <div id="canvas-wrapper">
+        <canvas id="game-canvas" width="1280" height="720"></canvas>
+      </div>
+
+      <!-- Start Screen Modal -->
+      <div class="screen-overlay" id="start-modal">
+        <div class="modal-card">
+          <div class="badge">Detective Case File #2026</div>
+          <h2 class="modal-title">Night Market Detective</h2>
+          <p class="modal-subtitle">
+            Explore the vibrant, lantern-lit Asian night market. Compare the side-by-side scenes and spot all 8 subtle differences before time runs out!
+          </p>
+          <button class="btn" id="start-game-btn" style="padding: 14px 28px; font-size: 1.1rem; justify-content: center;">Start Investigation</button>
+        </div>
+      </div>
+
+      <!-- Level Select Modal -->
+      <div class="screen-overlay hidden" id="level-select-modal">
+        <div class="modal-card" style="max-width: 680px;">
+          <h2 class="modal-title">Select Case Level</h2>
+          <p class="modal-subtitle">Choose your investigation zone in the night market:</p>
+          <div class="level-grid" id="level-grid"></div>
+        </div>
+      </div>
+
+      <!-- Results Modal -->
+      <div class="screen-overlay hidden" id="results-modal">
+        <div class="modal-card">
+          <h2 class="modal-title">Case Solved!</h2>
+          <p class="modal-subtitle">You successfully spotted all 8 differences!</p>
+          <div style="display: flex; justify-content: center; gap: 30px; margin: 10px 0;">
+            <div>
+              <div class="stat-label">Time</div>
+              <div class="stat-value" id="result-time" style="font-size: 1.4rem;">0s</div>
+            </div>
+            <div>
+              <div class="stat-label">Rating</div>
+              <div class="stat-value" id="result-stars" style="font-size: 1.4rem; color: #fbbf24;">★★★</div>
+            </div>
+          </div>
+          <button class="btn" id="next-level-btn" style="padding: 12px 24px; font-size: 1.05rem; justify-content: center;">Next Level »</button>
+        </div>
+      </div>
+
+      <!-- Final Victory Modal -->
+      <div class="screen-overlay hidden" id="final-modal">
+        <div class="modal-card">
+          <div class="badge">Master Detective Award</div>
+          <h2 class="modal-title">All Cases Closed!</h2>
+          <p class="modal-subtitle">You have masterfully inspected every corner of the night market and uncovered all secrets!</p>
+          <div style="display: flex; justify-content: center; gap: 30px; margin: 10px 0;">
+            <div>
+              <div class="stat-label">Total Stars</div>
+              <div class="stat-value" id="final-stars" style="font-size: 1.4rem; color: #fbbf24;">15 / 15</div>
+            </div>
+            <div>
+              <div class="stat-label">Total Time</div>
+              <div class="stat-value" id="final-time" style="font-size: 1.4rem;">0s</div>
+            </div>
+          </div>
+          <button class="btn" id="final-restart-btn" style="padding: 12px 24px; font-size: 1.05rem; justify-content: center;">Play Again</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
